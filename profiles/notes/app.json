@@ -12,5 +12,6 @@
   "showLineNumber": true,
   "newFileLocation": "current",
   "attachmentFolderPath": "./assets",
-  "showInlineTitle": true
+  "showInlineTitle": true,
+  "defaultViewMode": "preview"
 }

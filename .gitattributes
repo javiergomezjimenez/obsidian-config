@@ -1,0 +1,3 @@
+*.ai binary
+plugins/** linguist-vendored
+themes/** linguist-vendored

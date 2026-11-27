@@ -3,20 +3,24 @@
 
 # obsidian-config
 
-Configuración compartida de Obsidian, enlazada desde cada vault.
+Shared Obsidian configuration, symlinked from each vault.
 
-## Común a todos los vaults
+## Common to all vaults
 
 - `appearance.json`, `hotkeys.json`
 - `themes/`, `snippets/`
 - `plugins/`
 
-## Perfiles
+## Profiles
 
-- `profiles/notes/app.json` — ajustes de editor para los vaults de apuntes
-  (adjuntos en `./assets`, notas nuevas en la carpeta actual).
+- `profiles/notes/app.json` — editor settings for the note vaults
+  (attachments in `./assets`, new notes in the current folder).
 
-## Propio de cada vault
+## Per-vault
 
-Cada vault guarda en su `.obsidian/` lo que le es propio: `graph.json`,
-`bookmarks.json` y `workspace.json`.
+Each vault keeps its own state in `.obsidian/`: `graph.json`,
+`bookmarks.json` and `workspace.json`.
+
+## Git hooks
+
+Hooks are local: enable them once with `git config core.hooksPath .githooks`.

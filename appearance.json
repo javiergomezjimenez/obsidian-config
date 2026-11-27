@@ -8,8 +8,7 @@
   "showViewHeader": false,
   "baseFontSizeAction": false,
   "enabledCssSnippets": [
-    "mocha",
-    "Theme",
-    "main"
+    "main",
+    "print"
   ]
 }

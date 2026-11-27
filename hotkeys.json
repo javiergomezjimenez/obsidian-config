@@ -169,7 +169,7 @@
       "key": "P"
     }
   ],
-  "better-export-pdf:export-current-file-to-pdf": [
+  "workspace:export-pdf": [
     {
       "modifiers": [
         "Mod"

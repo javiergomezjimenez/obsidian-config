@@ -1,0 +1,42 @@
+@media print {
+	.markdown-rendered,
+	.markdown-preview-view {
+		/* Fuente compartida para todos los encabezados */
+		& :is(h1, h2, h3, h4, h5, h6),
+		& :is(p, li),
+		& .inline-title {
+			font-family:
+				-apple-system, "SF Pro Display", "SF Pro Text", "SF Pro",
+				BlinkMacSystemFont, sans-serif !important;
+		}
+
+		/* H1, H2 y H3 con margen superior escalonado */
+		& h1 {
+			font-weight: 700 !important;
+			margin-top: 1.8em !important;
+		}
+
+		& h2 {
+			font-weight: 600 !important;
+			margin-top: 1.4em !important;
+		}
+
+		& h3 {
+			font-weight: 600 !important;
+		}
+
+		/* H4 a H6 agrupados */
+		& :is(h4, h5, h6) {
+			font-weight: 500 !important;
+		}
+
+		/* Título principal o primer H1 del documento (va al final para prevalecer) */
+		& > div:first-child h1,
+		& > h1:first-of-type,
+		& .inline-title {
+			font-weight: 200 !important;
+			font-size: 2.5em !important;
+			margin-top: 2em !important;
+		}
+	}
+}

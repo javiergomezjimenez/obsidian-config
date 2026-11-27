@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+set -e
+
+./aux/update-third-party.sh
+git add THIRD-PARTY.md

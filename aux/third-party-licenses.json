@@ -1,0 +1,30 @@
+{
+  "Minimal": {
+    "license": "MIT",
+    "source": "https://github.com/kepano/obsidian-minimal"
+  },
+  "obsidian-hider": {
+    "license": "MIT",
+    "source": "https://github.com/kepano/obsidian-hider"
+  },
+  "obsidian-minimal-settings": {
+    "license": "MIT",
+    "source": "https://github.com/kepano/obsidian-minimal-settings"
+  },
+  "obsidian-style-settings": {
+    "license": "GPL-3.0",
+    "source": "https://github.com/mgmeyers/obsidian-style-settings"
+  },
+  "obsidian-git": {
+    "license": "MIT",
+    "source": "https://github.com/Vinzent03/obsidian-git"
+  },
+  "obsidian-linter": {
+    "license": "MIT",
+    "source": "https://github.com/platers/obsidian-linter"
+  },
+  "math-indicator-changer": {
+    "license": "MIT",
+    "source": "https://github.com/Ori-Replication/obsidian-math-indicator-changer"
+  }
+}

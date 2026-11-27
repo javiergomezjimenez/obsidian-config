@@ -6,4 +6,10 @@ workspace.json
 bookmarks.json
 
 # El grafo es propio de cada vault
-profiles/*/graph.json
+graph.json
+
+# Artefactos temporales
+aux/*.tmp
+
+# Caché del linter (se descarga en tiempo de ejecución)
+plugins/*/default-misspellings.md
