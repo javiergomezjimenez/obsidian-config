@@ -1,4 +1,4 @@
-![Logo](/aux/Head.svg)
+<img src="/aux/Head.svg" alt="Logo" width="100">
 
 # My own configuration
 
@@ -19,9 +19,10 @@ Shared Obsidian configuration, symlinked from each vault.
 
 Each vault keeps its own state in `.obsidian/`: `graph.json`,
 `bookmarks.json` and `workspace.json`.
-
 <br>
 <br>
-
-> [!NOTE] **Hooks** *local*
-> Enable them once with `git config core.hooksPath .githooks`
+> [!NOTE] *Local hooks*
+> Enable them once with 
+>```
+>git config core.hooksPath .githooks
+>```
