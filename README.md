@@ -1,6 +1,6 @@
 <img src="/aux/Head.svg" alt="Logo" width="100">
 
-# My own configuration
+# My configuration
 
 Shared Obsidian configuration, symlinked from each vault.
 
