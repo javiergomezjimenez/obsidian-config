@@ -21,4 +21,5 @@ Each vault keeps its own state in `.obsidian/`: `graph.json`,
 
 ## Git hooks
 
-Hooks are local: enable them once with `git config core.hooksPath .githooks`.
+> [!NOTE]
+> Hooks are local: enable them once with `git config core.hooksPath .githooks`
