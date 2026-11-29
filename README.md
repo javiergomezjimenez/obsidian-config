@@ -1,5 +1,6 @@
-![Logo](/aux/Head_light.svg#gh-light-mode-only)
-![Logo](/aux/Head_dark.svg#gh-dark-mode-only)
+![Logo](/aux/Head.svg)
+
+# My own configuration
 
 Shared Obsidian configuration, symlinked from each vault.
 
