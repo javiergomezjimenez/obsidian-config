@@ -1,8 +1,6 @@
 ![Logo](/aux/Head_light.svg#gh-light-mode-only)
 ![Logo](/aux/Head_dark.svg#gh-dark-mode-only)
 
-# obsidian-config
-
 Shared Obsidian configuration, symlinked from each vault.
 
 ## Common to all vaults
