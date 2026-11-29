@@ -20,5 +20,7 @@ Shared Obsidian configuration, symlinked from each vault.
 Each vault keeps its own state in `.obsidian/`: `graph.json`,
 `bookmarks.json` and `workspace.json`.
 
+---
+
 > [!NOTE]
 > Hooks are local: enable them once with `git config core.hooksPath .githooks`
