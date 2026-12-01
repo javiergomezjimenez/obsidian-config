@@ -4,3 +4,19 @@ mark,
 	border-radius: 4px !important; /* Radio de los bordes redondeados */
 	padding: 1px 4px !important; /* Relleno alrededor del texto */
 }
+
+/* Ajusta el espacio antes de los encabezados en Reading View / Preview */
+.markdown-preview-view h1 {
+	margin-top: 3em;
+}
+
+.markdown-preview-view h2 {
+	margin-top: 2em;
+}
+
+.markdown-preview-view h3,
+.markdown-preview-view h4,
+.markdown-preview-view h5,
+.markdown-preview-view h6 {
+	margin-top: 1em;
+}

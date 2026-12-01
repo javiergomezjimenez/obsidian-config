@@ -10,10 +10,10 @@
 				BlinkMacSystemFont, sans-serif !important;
 		}
 
-		/* H1, H2 y H3 con margen superior escalonado */
+		/* H1 empieza en página nueva */
 		& h1 {
 			font-weight: 700 !important;
-			margin-top: 1.8em !important;
+			margin-top: 2em !important;
 		}
 
 		& h2 {
@@ -36,7 +36,7 @@
 		& .inline-title {
 			font-weight: 200 !important;
 			font-size: 2.5em !important;
-			margin-top: 2em !important;
+			margin-top: 0em !important;
 		}
 	}
 }
