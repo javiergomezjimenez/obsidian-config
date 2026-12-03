@@ -1,6 +1,6 @@
 {
   "dbFileName": ".obsidian/cursor-positions.json",
-  "delayAfterFileOpening": 100,
+  "delayAfterFileOpening": 0,
   "saveTimer": 5000,
   "pruneOrphans": false,
   "maxAgeDays": 0,
