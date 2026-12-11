@@ -26,3 +26,21 @@ Each vault keeps its own state in `.obsidian/`: `graph.json`,
 > ```
 > git config core.hooksPath .githooks
 > ```
+
+## Licensing
+
+`LICENSE` (MIT) covers only the configuration files, snippets, documentation
+and artwork authored in this repository. The bundled plugins and themes are
+third-party and keep their own licenses.
+
+`THIRD-PARTY.md` is generated from `aux/third-party-licenses.json`; the full
+license texts live in `licenses/`. The pre-commit hook keeps them in sync:
+
+- a plugin installed but missing from the map is looked up in Obsidian's
+  registry and its license is downloaded;
+- a plugin that is no longer installed has its entry and license file removed.
+
+Installing or uninstalling a plugin needs no extra step: stage the plugin
+folder (or use `git add .`) and commit. The hook needs `jq` and `curl`, both
+present on macOS. Without network it leaves the component as "see upstream"
+and retries on the next commit.

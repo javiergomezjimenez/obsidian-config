@@ -1,30 +1,44 @@
 {
   "Minimal": {
+    "copyright": "Copyright (c) 2020-2024 Steph Ango (@kepano)",
     "license": "MIT",
+    "license_file": "licenses/Minimal-MIT.txt",
     "source": "https://github.com/kepano/obsidian-minimal"
   },
-  "obsidian-hider": {
+  "obsidian-git": {
+    "copyright": "Copyright (c) 2020 Vinzent03, Denis Olehov",
     "license": "MIT",
+    "license_file": "licenses/obsidian-git-MIT.txt",
+    "source": "https://github.com/vinzent03/obsidian-git"
+  },
+  "obsidian-hider": {
+    "copyright": "Copyright (c) 2020-2024 Steph Ango (@kepano)",
+    "license": "MIT",
+    "license_file": "licenses/obsidian-hider-MIT.txt",
     "source": "https://github.com/kepano/obsidian-hider"
   },
-  "obsidian-minimal-settings": {
+  "obsidian-linter": {
+    "copyright": "Copyright (c) 2021-2022 Victor Tao",
     "license": "MIT",
+    "license_file": "licenses/obsidian-linter-MIT.txt",
+    "source": "https://github.com/platers/obsidian-linter"
+  },
+  "obsidian-minimal-settings": {
+    "copyright": "Copyright (c) 2020 Steph Ango",
+    "license": "MIT",
+    "license_file": "licenses/obsidian-minimal-settings-MIT.txt",
     "source": "https://github.com/kepano/obsidian-minimal-settings"
   },
   "obsidian-style-settings": {
+    "copyright": "mgmeyers",
     "license": "GPL-3.0",
-    "source": "https://github.com/mgmeyers/obsidian-style-settings"
+    "license_file": "licenses/obsidian-style-settings-GPL-3.0.txt",
+    "source": "https://github.com/community-archive/obsidian-style-settings/tree/1.0.9"
   },
-  "obsidian-git": {
+  "remember-cursor-position": {
+    "copyright": "Copyright (c) 2021 Dmitry Savosh (d.savosh@gmail.com)",
     "license": "MIT",
-    "source": "https://github.com/Vinzent03/obsidian-git"
-  },
-  "obsidian-linter": {
-    "license": "MIT",
-    "source": "https://github.com/platers/obsidian-linter"
-  },
-  "math-indicator-changer": {
-    "license": "MIT",
-    "source": "https://github.com/Ori-Replication/obsidian-math-indicator-changer"
+    "license_file": "licenses/remember-cursor-position-MIT.txt",
+    "source": "https://github.com/dy-sh/obsidian-remember-cursor-position"
   }
 }

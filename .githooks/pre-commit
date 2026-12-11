@@ -1,5 +1,7 @@
 #!/usr/bin/env sh
-set -e
+set -u
 
-./aux/update-third-party.sh
-git add THIRD-PARTY.md
+./aux/update-third-party.sh --sync
+git add THIRD-PARTY.md aux/third-party-licenses.json licenses 2>/dev/null || true
+
+exit 0
