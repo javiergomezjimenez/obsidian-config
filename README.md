@@ -41,6 +41,6 @@ license texts live in `licenses/`. The pre-commit hook keeps them in sync:
 - a plugin that is no longer installed has its entry and license file removed.
 
 Installing or uninstalling a plugin needs no extra step: stage the plugin
-folder (or use `git add .`) and commit. The hook needs `jq` and `curl`, both
-present on macOS. Without network it leaves the component as "see upstream"
-and retries on the next commit.
+folder (or use `git add .`) and commit. The hook needs `jq` (install it with `brew install jq`) and `curl`
+(bundled with macOS). Without network it leaves the component as
+"see upstream" and retries on the next commit.

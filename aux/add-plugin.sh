@@ -66,6 +66,9 @@ esac
 safe_spdx=$(printf '%s' "$spdx" | tr ' /' '__')
 license_file="licenses/${id}-${safe_spdx}.txt"
 mkdir -p licenses
+tmp=""
+tmp_map=""
+trap 'rm -f "$tmp" "$tmp_map"' EXIT
 tmp=$(mktemp "licenses/.${id}.XXXXXX")
 printf '%s\n' "$content" > "$tmp"
 mv "$tmp" "$license_file"

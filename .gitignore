@@ -10,6 +10,9 @@ graph.json
 
 # Artefactos temporales
 aux/*.tmp
+aux/third-party.md.??????
+aux/third-party-licenses.json.??????
+licenses/.*.??????
 
 # Caché del linter (se descarga en tiempo de ejecución)
 plugins/*/default-misspellings.md

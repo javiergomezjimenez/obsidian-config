@@ -24,6 +24,10 @@ done
 
 say() { [ "$VERBOSE" = 1 ] && printf '%s\n' "$*" >&2; return 0; }
 
+tmp=""
+tmp_out=""
+trap 'rm -f "$tmp" "$tmp_out"' EXIT
+
 manifest_id() { jq -r '.id // .name // empty' "$1" 2>/dev/null; }
 
 installed=""
@@ -38,7 +42,12 @@ if [ "$SYNC" = 1 ]; then
     [ -f "$manifest" ] || continue
     id=$(manifest_id "$manifest")
     [ -n "$id" ] || continue
-    ready=$(jq -r --arg id "$id" 'if has($id) and ((.[$id].license_file // "") != "") then "yes" else "no" end' "$MAP" 2>/dev/null)
+    license=$(jq -r --arg id "$id" '.[$id].license // ""' "$MAP" 2>/dev/null)
+    file=$(jq -r --arg id "$id" '.[$id].license_file // ""' "$MAP" 2>/dev/null)
+    ready=no
+    if [ -n "$license" ] && [ "$license" != "see upstream" ] && [ -n "$file" ] && [ -f "$file" ]; then
+      ready=yes
+    fi
     if [ "$ready" != "yes" ]; then
       if ./aux/add-plugin.sh "$id" >/dev/null 2>&1; then
         say "synced $id"
@@ -46,15 +55,14 @@ if [ "$SYNC" = 1 ]; then
     fi
   done
 
-  for id in $(jq -r 'keys[]' "$MAP" 2>/dev/null); do
+  jq -r 'keys[]' "$MAP" 2>/dev/null | while IFS= read -r id; do
     if ! printf '%s' "$installed" | grep -qxF "$id"; then
       tmp=$(mktemp "$MAP.XXXXXX") && jq -S --arg id "$id" 'del(.[$id])' "$MAP" > "$tmp" && mv "$tmp" "$MAP"
       say "pruned entry $id"
     fi
   done
 
-  for file in licenses/*; do
-    [ -f "$file" ] || continue
+  find licenses -maxdepth 1 -type f 2>/dev/null | while IFS= read -r file; do
     if ! jq -e --arg f "$file" '[.[] | select(.license_file == $f)] | length > 0' "$MAP" >/dev/null 2>&1; then
       rm -f "$file"
       say "pruned $file"
@@ -62,7 +70,7 @@ if [ "$SYNC" = 1 ]; then
   done
 fi
 
-tmp_out=$(mktemp "$OUT.XXXXXX")
+tmp_out=$(mktemp "aux/third-party.md.XXXXXX")
 {
   printf '# Third-party components\n\n'
   printf 'The MIT license in `LICENSE` covers only the configuration files,\n'
@@ -89,6 +97,7 @@ tmp_out=$(mktemp "$OUT.XXXXXX")
     printf '| `%s` | %s | %s | %s | %s | %s |\n' "$id" "$author" "$license" "$copyright" "$filecell" "$source"
   done
 } > "$tmp_out"
+chmod 644 "$tmp_out"
 mv "$tmp_out" "$OUT"
 
 for manifest in plugins/*/manifest.json themes/*/manifest.json; do
