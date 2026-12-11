@@ -176,5 +176,14 @@
       ],
       "key": "P"
     }
+  ],
+  "copilot:agent-chat-toggle-window": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "C"
+    }
   ]
 }
