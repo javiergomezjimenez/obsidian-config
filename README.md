@@ -1,4 +1,4 @@
-<img src="/aux/Head.svg" alt="Logo" width="100">
+<img src=".github/assets/Head.svg" alt="Logo" width="100">
 
 # My configuration
 
