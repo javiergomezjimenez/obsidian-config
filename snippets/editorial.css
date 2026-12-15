@@ -1,0 +1,206 @@
+/* Editorial pages: a masthead, a lede, section fronts, link buttons and chips.
+   Activate them with `cssclasses: editorial` in a note. Nothing outside such a
+   note is affected, so the same snippet serves any vault. */
+
+.editorial {
+	--ed-serif:
+		"New York", ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia,
+		serif;
+	--ed-rule: var(--background-modifier-border);
+	--ed-measure: 44rem;
+}
+
+/* A measure narrower than the theme, for long reading. */
+.editorial.markdown-preview-view .markdown-preview-sizer,
+.editorial .markdown-preview-sizer {
+	max-width: var(--ed-measure);
+	margin-inline: auto;
+}
+
+/* Masthead. */
+.editorial h1 {
+	font-family: var(--ed-serif) !important;
+	font-size: 2.9em !important;
+	font-weight: 700 !important;
+	line-height: 1.03 !important;
+	letter-spacing: -0.02em;
+	margin: 0.3em 0 0.15em !important;
+	text-wrap: balance;
+}
+
+/* Dateline: small caps, letterspaced, closed by a heavy rule. */
+.editorial .ed-dateline {
+	font-family: var(--font-interface);
+	font-size: 0.72em;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+	border-bottom: 2px solid var(--text-normal);
+	padding-bottom: 0.7em;
+	margin-bottom: 1.5em;
+}
+
+/* Lede: the opening paragraph, in the masthead face. */
+.editorial .ed-lede {
+	font-family: var(--ed-serif);
+	font-size: 1.26em;
+	line-height: 1.55;
+	margin: 0 0 1.3em;
+}
+
+/* Section fronts. */
+.editorial h2 {
+	font-family: var(--ed-serif) !important;
+	font-size: 1.6em !important;
+	font-weight: 600 !important;
+	letter-spacing: -0.01em;
+	border-top: 1px solid var(--ed-rule);
+	padding-top: 0.8em;
+	margin: 3em 0 0.6em !important;
+}
+
+/* Entry titles. */
+.editorial h3 {
+	font-family: var(--ed-serif) !important;
+	font-size: 1.15em !important;
+	font-weight: 600 !important;
+	line-height: 1.3 !important;
+	margin: 2em 0 0.2em !important;
+}
+
+/* Body copy. */
+.editorial p {
+	font-size: 1.02em;
+	line-height: 1.68;
+}
+
+/* Byline: the paragraph straight after an entry title. */
+.editorial h3 + p {
+	font-family: var(--font-interface);
+	font-size: 0.78em;
+	letter-spacing: 0.01em;
+	color: var(--text-muted);
+	margin: 0 0 0.9em;
+}
+
+/* Link row: the buttons and chips that close an entry. */
+.editorial h3 ~ p:has(.ed-venue) {
+	margin-top: 0.5em;
+	line-height: 2;
+}
+
+/* A link button. The colour belongs to the venue: set it inline
+   (style="background:#b31b1b") and the shape comes from here. */
+.editorial .ed-venue,
+.editorial a.ed-venue {
+	display: inline-block;
+	vertical-align: middle;
+	margin: 0 6px 4px 0;
+	padding: 2px 11px;
+	border-radius: 6px;
+	background: var(--interactive-accent);
+	color: #ffffff;
+	font-size: 0.76em;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	line-height: 1.7;
+	text-decoration: none;
+	transition:
+		filter 120ms ease,
+		background-color 120ms ease;
+}
+
+.editorial .ed-venue:hover,
+.editorial a.ed-venue:hover {
+	filter: brightness(1.14);
+	color: #ffffff;
+	text-decoration: none;
+}
+
+/* A chip: every internal link in an editorial page, themed and the same height
+   as the buttons. Internal links keep their hover preview. */
+.editorial a.internal-link {
+	display: inline-block;
+	vertical-align: middle;
+	margin: 0 6px 4px 0;
+	padding: 2px 11px;
+	border-radius: 60px;
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	font-size: 0.76em;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	line-height: 1.7;
+	text-decoration: none;
+	transition: background-color 120ms ease;
+}
+
+.editorial a.internal-link:hover {
+	background: var(--interactive-accent-hover, var(--interactive-accent));
+	color: var(--text-on-accent);
+	text-decoration: none;
+}
+
+/* The figures line under the map of the page. */
+.editorial .ed-stats {
+	font-family: var(--font-interface);
+	font-size: 0.78em;
+	letter-spacing: 0.04em;
+	color: var(--text-muted);
+	border-top: 1px solid var(--ed-rule);
+	border-bottom: 1px solid var(--ed-rule);
+	padding: 0.6em 0;
+	margin: 1.2em 0 0;
+	text-align: center;
+}
+
+/* Closing line of a section. */
+.editorial .ed-takeaway {
+	font-family: var(--ed-serif);
+	font-style: italic;
+	font-size: 1.05em;
+	color: var(--text-muted);
+	border-left: 2px solid var(--ed-rule);
+	padding-left: 0.9em;
+	margin: 1.6em 0 0;
+}
+
+/* The foot of the page. */
+.editorial .ed-foot {
+	font-family: var(--font-interface);
+	font-size: 0.76em;
+	color: var(--text-muted);
+	border-top: 2px solid var(--text-normal);
+	padding-top: 0.7em;
+	margin-top: 2.4em;
+}
+
+/* Tables are reference material, not prose. */
+.editorial table {
+	font-size: 0.84em;
+	width: 100%;
+}
+
+.editorial tbody tr {
+	transition: background-color 120ms ease;
+}
+
+.editorial tbody tr:hover {
+	background: var(--background-modifier-hover);
+}
+
+@media print {
+	.editorial .markdown-preview-sizer {
+		max-width: none;
+	}
+
+	.editorial h2,
+	.editorial h3 {
+		break-after: avoid;
+	}
+
+	.editorial table {
+		font-size: 0.72em;
+	}
+}

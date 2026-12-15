@@ -10,6 +10,13 @@ Shared Obsidian configuration, symlinked from each vault.
 - `themes/`, `snippets/`
 - `plugins/`
 
+## Snippets
+
+- `main` — highlight corners, heading spacing and list spacing.
+- `print` — typography for printing and PDF export.
+- `editorial` — masthead, dateline, lede, section fronts, venue buttons and chips
+  for a note with `cssclasses: editorial`.
+
 ## Profiles
 
 - `profiles/notes/app.json` — editor settings for the note vaults
