@@ -1,0 +1,160 @@
+/* Newspaper issues. Scoped to notes whose front matter carries `cssclasses: np-issue`;
+   nothing outside an issue is affected. */
+
+.np-issue {
+	--np-serif:
+		"Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
+		serif;
+	--np-rule: var(--background-modifier-border);
+}
+
+/* A measure narrower than the theme, for long reading. */
+.np-issue.markdown-preview-view .markdown-preview-sizer,
+.np-issue .markdown-preview-sizer {
+	max-width: 44rem;
+	margin-inline: auto;
+}
+
+/* Masthead. */
+.np-issue h1 {
+	font-family: var(--np-serif) !important;
+	font-weight: 700 !important;
+	font-size: 2.9em !important;
+	line-height: 1.03 !important;
+	letter-spacing: -0.02em;
+	margin: 0.3em 0 0.15em !important;
+	text-wrap: balance;
+}
+
+/* Dateline: small caps, letterspaced, closed by a heavy rule. */
+.np-issue .np-dateline {
+	font-family: var(--font-interface);
+	font-size: 0.72em;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+	border-bottom: 2px solid var(--text-normal);
+	padding-bottom: 0.7em;
+	margin-bottom: 1.5em;
+}
+
+/* Standfirst: the lede, in the masthead face. */
+.np-issue .np-standfirst {
+	font-family: var(--np-serif);
+	font-size: 1.26em;
+	line-height: 1.55;
+	margin: 0 0 1.3em;
+}
+
+/* Section fronts. */
+.np-issue h2 {
+	font-family: var(--np-serif) !important;
+	font-weight: 600 !important;
+	font-size: 1.6em !important;
+	letter-spacing: -0.01em;
+	border-top: 1px solid var(--np-rule);
+	padding-top: 0.8em;
+	margin: 3em 0 0.6em !important;
+}
+
+/* Paper titles. */
+.np-issue h3 {
+	font-family: var(--np-serif) !important;
+	font-weight: 600 !important;
+	font-size: 1.15em !important;
+	line-height: 1.3 !important;
+	margin: 2em 0 0.2em !important;
+}
+
+/* Body copy. */
+.np-issue p {
+	font-size: 1.02em;
+	line-height: 1.68;
+}
+
+/* Byline: the line straight after a paper title. */
+.np-issue h3 + p {
+	font-family: var(--font-interface);
+	font-size: 0.78em;
+	letter-spacing: 0.01em;
+	color: var(--text-muted);
+	margin: 0 0 0.9em;
+}
+
+/* The link row that closes an entry. */
+.np-issue h3 ~ p:has(> a[href^="https://arxiv.org"]) {
+	margin-top: 0.5em;
+	line-height: 2;
+}
+
+/* The note link, marked like the buttons it sits beside. */
+.np-issue a.internal-link {
+	background: var(--background-modifier-hover);
+	border-radius: 60px;
+	padding: 1px 9px;
+	font-size: 0.9em;
+	text-decoration: none;
+}
+
+/* The figures line under the map of the issue. */
+.np-issue .np-stats {
+	font-family: var(--font-interface);
+	font-size: 0.78em;
+	letter-spacing: 0.04em;
+	color: var(--text-muted);
+	border-top: 1px solid var(--np-rule);
+	border-bottom: 1px solid var(--np-rule);
+	padding: 0.6em 0;
+	margin: 1.2em 0 0;
+	text-align: center;
+}
+
+/* Closing line of a section, and the foot of the issue. */
+.np-issue .np-takeaway {
+	font-family: var(--np-serif);
+	font-style: italic;
+	font-size: 1.05em;
+	color: var(--text-muted);
+	border-left: 2px solid var(--np-rule);
+	padding-left: 0.9em;
+	margin: 1.6em 0 0;
+}
+
+.np-issue .np-footer {
+	font-family: var(--font-interface);
+	font-size: 0.76em;
+	color: var(--text-muted);
+	border-top: 2px solid var(--text-normal);
+	padding-top: 0.7em;
+	margin-top: 2.4em;
+}
+
+/* The appendix is a reference table, not prose. */
+.np-issue table {
+	font-size: 0.84em;
+	width: 100%;
+}
+
+.np-issue table td:last-child {
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+@media print {
+	.np-issue .markdown-preview-sizer {
+		max-width: none;
+	}
+
+	.np-issue h2 {
+		break-after: avoid;
+	}
+
+	.np-issue h3 {
+		break-after: avoid;
+	}
+
+	.np-issue table {
+		font-size: 0.72em;
+	}
+}

@@ -9,6 +9,7 @@
   "baseFontSizeAction": false,
   "enabledCssSnippets": [
     "main",
-    "print"
+    "print",
+    "newspaper"
   ]
 }
